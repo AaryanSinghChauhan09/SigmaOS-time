@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos_time"
+name = "sigmaos-time"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-time"
+description = "time(1)-compatible command timing utility"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-time"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
@@ -12,12 +12,17 @@ categories = ["os"]
 publish = false
 
 [lib]
-name = "sigmaos_time_lib"
+name = "sigmaos_time"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 
+[[bin]]
+name = "time"
+path = "src/main.rs"
+
 [dependencies]
 thiserror = "1.0"
+libc = "0.2"
 log = "0.4"
 
 [dev-dependencies]
