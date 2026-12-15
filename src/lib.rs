@@ -60,7 +60,8 @@ pub fn run(argv: &[String]) -> ComponentResult<Timing> {
     if argv.is_empty() {
         return Err(ComponentError::Usage("no command given".into()));
     }
-    let c_program = CString::new(argv[0].clone()).map_err(|_| ComponentError::Usage("bad argv0".into()))?;
+    let c_program =
+        CString::new(argv[0].clone()).map_err(|_| ComponentError::Usage("bad argv0".into()))?;
     let c_args: Vec<CString> = argv
         .iter()
         .map(|a| CString::new(a.clone()).unwrap_or_default())
@@ -72,9 +73,7 @@ pub fn run(argv: &[String]) -> ComponentResult<Timing> {
         .collect();
 
     let start = Instant::now();
-    let pid = unsafe {
-        libc::fork()
-    };
+    let pid = unsafe { libc::fork() };
     if pid < 0 {
         return Err(ComponentError::Io(io::Error::last_os_error()));
     }
@@ -143,10 +142,23 @@ pub fn format_verbose(t: &Timing) -> String {
         "command",
         t.user,
         t.sys,
-        if t.real > 0.0 { 100.0 * (t.user + t.sys) / t.real } else { 0.0 },
+        if t.real > 0.0 {
+            100.0 * (t.user + t.sys) / t.real
+        } else {
+            0.0
+        },
         fmt_hms(t.real),
         t.max_rss_kb,
-        0, 0, t.vol_ctx, t.invol_ctx, 0, 0, 0, 0, 0, 0,
+        0,
+        0,
+        t.vol_ctx,
+        t.invol_ctx,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         unsafe { libc::sysconf(libc::_SC_PAGESIZE) }.max(0) as u64,
         t.status
     )
@@ -163,7 +175,12 @@ fn fmt_hms(secs: f64) -> String {
 }
 
 /// Run `argv` with format options and write report to `out` (or stderr).
-pub fn run_report(argv: &[String], posix: bool, verbose: bool, out_path: Option<&str>) -> ComponentResult<i32> {
+pub fn run_report(
+    argv: &[String],
+    posix: bool,
+    verbose: bool,
+    out_path: Option<&str>,
+) -> ComponentResult<i32> {
     let t = run(argv)?;
     let report = if verbose {
         format_verbose(&t)
@@ -172,7 +189,12 @@ pub fn run_report(argv: &[String], posix: bool, verbose: bool, out_path: Option<
     } else {
         format!(
             "{}\treal\t{:.2}\n{}\tuser\t{:.2}\n{}\tsys\t{:.2}\n",
-            argv.join(" "), t.real, argv.join(" "), t.user, argv.join(" "), t.sys
+            argv.join(" "),
+            t.real,
+            argv.join(" "),
+            t.user,
+            argv.join(" "),
+            t.sys
         )
     };
     match out_path {
