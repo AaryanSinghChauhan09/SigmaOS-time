@@ -24,3 +24,7 @@ cargo fmt --check
   wall-clock, user, and system CPU time via `wait4(2)` rusage.
 - `-p` POSIX format, `-v` verbose GNU format, `-o FILE` writes the
   report to a file instead of stderr.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-time-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
