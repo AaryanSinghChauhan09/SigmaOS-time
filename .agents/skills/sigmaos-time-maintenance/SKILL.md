@@ -1,6 +1,6 @@
 ---
 name: sigmaos-time-maintenance
-description: Maintain SigmaOS-time (system): time(1)-compatible command timing utility
+description: "Maintain SigmaOS-time (system): time(1)-compatible command timing utility"
 ---
 
 # SigmaOS-time Maintenance & Parity Skill
