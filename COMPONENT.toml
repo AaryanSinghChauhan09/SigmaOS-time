@@ -8,7 +8,7 @@ description = "time(1)-compatible command timing utility"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["time", "sigmaos-time"]
 depends_on = []
 
 [maturity]
