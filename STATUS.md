@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `time`, `sigmaos-time`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
