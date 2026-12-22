@@ -6,7 +6,7 @@ time(1)-compatible command timing utility
 
 SigmaOS-time is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `time`, `sigmaos-time`
 
 **Depends on:** (none)
 
