@@ -6,7 +6,7 @@ time(1)-compatible command timing utility
 - **Engine:** time
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** `time`, `sigmaos-time`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
